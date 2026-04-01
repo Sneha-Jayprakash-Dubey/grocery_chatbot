@@ -9,7 +9,7 @@ services:
       - key: PORT
         value: 5000
       - key: ADMIN_PASSWORD
-        sync: false # You will set this manually in the dashboard for security
+        sync: false # set manually in the dashboard for security
       - key: FLASK_SECRET_KEY
         sync: false
       - key: VAPID_PUBLIC_KEY
