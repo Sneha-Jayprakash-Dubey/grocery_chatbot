@@ -1,0 +1,159 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "Hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good evening",
+        "hii",
+        "hlo",
+        "namaste",
+        "hey there",
+        "good afternoon",
+        "yo",
+        "hiya",
+        "whats up",
+        "greetings",
+        "helo",
+        "hy",
+        "namaskar",
+        "kaise ho",
+        "assalamualaikum",
+        "hola",
+        "good night",
+        "hey bot",
+        "hii there",
+        "hlw",
+        "heyy"
+      ],
+      "responses": [
+        "Hello! Ready to stock up? Tap a suggestion below or type what you need.",
+        "Hi there! How can I help you shop today?"
+      ]
+    },
+    {
+      "tag": "categories",
+      "patterns": [
+        "show categories",
+        "what items available",
+        "grocery list",
+        "categories",
+        "what do you sell",
+        "what can i buy",
+        "show me products",
+        "list categories",
+        "what all do you have",
+        "show all items",
+        "available categories",
+        "what groceries do you have",
+        "list of items",
+        "product categories",
+        "kya kya milta hai",
+        "sabji hai kya",
+        "kya available hai",
+        "sab items dikhao",
+        "sara stock dikhao",
+        "what items u have",
+        "show me everything",
+        "whats in stock",
+        "stock dikhao",
+        "kya kya hai store me",
+        "items ki list bhejo",
+        "grocery items dikhao",
+        "whats available today",
+        "show catalog"
+      ],
+      "responses": [
+        "Available categories: Bakery, Beverages, Biscuits, Chocolate, Dairy, Eggs And Meat, Fruits, Pulses, Snacks, Spices, Staples, Toffees, Vegetables"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "thanks a lot",
+        "much appreciated",
+        "thank u",
+        "thanku",
+        "great thanks",
+        "appreciate it",
+        "thanks so much",
+        "shukriya",
+        "dhanyavad",
+        "thnx",
+        "tnx",
+        "ty",
+        "thanks bro",
+        "thanks yaar",
+        "great, thanks",
+        "perfect thanks",
+        "cool thanks",
+        "thank u so much",
+        "bahut shukriya"
+      ],
+      "responses": [
+        "You're welcome! Let me know if you need anything else."
+      ]
+    },
+    {
+      "tag": "bye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you",
+        "cya",
+        "talk later",
+        "bye bye",
+        "exit",
+        "chalta hoon",
+        "phir milte hain",
+        "ok bye",
+        "alright bye",
+        "gtg",
+        "got to go",
+        "see ya",
+        "byee",
+        "tata",
+        "chalo bye",
+        "done for now",
+        "thats all bye"
+      ],
+      "responses": [
+        "Goodbye! Come back anytime you need groceries."
+      ]
+    },
+    {
+      "tag": "help",
+      "patterns": [
+        "help",
+        "i need help",
+        "how does this work",
+        "what can you do",
+        "guide me",
+        "how to order",
+        "instructions",
+        "madad karo",
+        "kaise order karu",
+        "samajh nahi aaya",
+        "confused",
+        "how does this bot work",
+        "what should i type",
+        "not sure what to do",
+        "can u help me",
+        "how to use this",
+        "what are my options",
+        "menu dikhao",
+        "options dikhao",
+        "how to place order"
+      ],
+      "responses": [
+        "I can help with categories, adding items, bill, checkout, order cancel, and order history. Type 'help' anytime."
+      ]
+    }
+  ]
+}

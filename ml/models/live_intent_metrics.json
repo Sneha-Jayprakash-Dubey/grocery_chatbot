@@ -1,0 +1,7 @@
+{
+  "num_samples": 114,
+  "num_classes": 5,
+  "oof_accuracy": 0.7280701754385965,
+  "cv_f1_weighted_mean": 0.709228200433734,
+  "cv_f1_weighted_std": 0.05613380866321073
+}

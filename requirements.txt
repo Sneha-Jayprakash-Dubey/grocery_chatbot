@@ -1,8 +1,8 @@
 flask
 scikit-learn
-nltk
 gunicorn
 pywebpush
 numpy
 pandas
 libsql
+pytest
