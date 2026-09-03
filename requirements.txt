@@ -1,5 +1,6 @@
 flask
 scikit-learn
+nltk
 gunicorn
 pywebpush
 numpy
