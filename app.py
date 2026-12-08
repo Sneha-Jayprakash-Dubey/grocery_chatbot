@@ -2722,8 +2722,10 @@ def internal_run_reminders():
     auth_header = request.headers.get("X-Internal-Token", "")
     if not CRON_SECRET or auth_header != CRON_SECRET:
         return jsonify({"error": "Unauthorized"}), 401
-    soon = process_pickup_soon_reminders(send_push=True)
-    reminders = process_late_pickup_reminders(send_push=True)
+    # Keep web-push network calls out of the request path. The background
+    # reminder worker sends push notifications independently.
+    soon = process_pickup_soon_reminders(send_push=False)
+    reminders = process_late_pickup_reminders(send_push=False)
     return jsonify({"processed": len(soon) + len(reminders), "pickup_soon": len(soon), "pickup_late": len(reminders)})
 
 
@@ -2739,7 +2741,9 @@ def auth_register():
         return jsonify({"error": "Password must be at least 6 characters."}), 400
 
     created_at = datetime.datetime.now().isoformat(timespec="seconds")
+    app.logger.warning("REGISTER: before password hashing")
     password_hash = generate_password_hash(password)
+    app.logger.warning("REGISTER: password hashing completed")
 
     # try:
     #     with get_db_connection() as conn:
@@ -2757,10 +2761,10 @@ def auth_register():
     #         return jsonify({"error": "Username already exists."}), 409
     #     return jsonify({"error": f"Could not register user: {str(exc)}"}), 500
     try:
-        app.logger.info("REGISTER: before database connection")
+        app.logger.warning("REGISTER: before database connection")
 
         with get_db_connection() as conn:
-            app.logger.info("REGISTER: database connected")
+            app.logger.warning("REGISTER: database connected")
 
             cur = conn.execute(
                 """
@@ -2770,10 +2774,10 @@ def auth_register():
                 (username, password_hash, created_at),
             )
 
-            app.logger.info("REGISTER: insert completed")
+            app.logger.warning("REGISTER: insert completed")
 
             conn.commit()
-            app.logger.info("REGISTER: commit completed")
+            app.logger.warning("REGISTER: commit completed")
 
             user_id = cur.lastrowid
 
@@ -3235,8 +3239,10 @@ def customer_notifications():
     guard = require_user_login()
     if guard:
         return guard
-    soon = process_pickup_soon_reminders(send_push=True)
-    reminders = process_late_pickup_reminders(send_push=True)
+    # Keep web-push network calls out of the request path. The background
+    # reminder worker sends push notifications independently.
+    soon = process_pickup_soon_reminders(send_push=False)
+    reminders = process_late_pickup_reminders(send_push=False)
     queued = pop_notifications()
 
     known_orders = set(session.get("order_history", []))
@@ -3262,8 +3268,10 @@ def chat():
     raw_message = req_json.get("message", "")
     msg = normalize_text(raw_message)
     log_event("chat_message", {"raw_message": raw_message, "normalized_message": msg})
-    process_pickup_soon_reminders(send_push=True)
-    process_late_pickup_reminders(send_push=True)
+    # Push delivery can block on an external service; leave it to the worker
+    # so chat responses aren't held open by network calls.
+    process_pickup_soon_reminders(send_push=False)
+    process_late_pickup_reminders(send_push=False)
 
     state = get_user_state()
     orders = state["orders"]
