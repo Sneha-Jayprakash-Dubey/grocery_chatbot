@@ -406,12 +406,11 @@ def get_db_connection():
             raise RuntimeError(
                 "Turso is configured but libsql package is missing. Add `libsql` to requirements."
             )
-        # Embedded replica mode: local file for cache, remote primary for persistence.
+        # Connect directly to Turso. Creating a new embedded replica for each
+        # request can block while it initializes or syncs its local database.
         conn = libsql.connect(
-            DB_PATH,
-            sync_url=TURSO_DATABASE_URL,
+            database=TURSO_DATABASE_URL,
             auth_token=TURSO_AUTH_TOKEN,
-            sync_interval=30,
         )
         return _NormalizedConnection(conn)
 
