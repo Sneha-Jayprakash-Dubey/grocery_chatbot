@@ -6,4 +6,5 @@ pywebpush
 numpy
 pandas
 libsql
+turso-serverless==0.1.0
 pytest

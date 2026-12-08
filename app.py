@@ -21,6 +21,10 @@ try:
 except Exception:
     libsql = None
 try:
+    import turso_serverless  # Direct HTTP client for Turso Cloud (optional)
+except Exception:
+    turso_serverless = None
+try:
     from pywebpush import WebPushException, webpush
 except Exception:  # pragma: no cover - optional dependency at runtime
     WebPushException = Exception
@@ -62,7 +66,8 @@ MIN_FREE_DELIVERY = 500
 MIN_ORDER_FOR_DELIVERY = 200
 
 DB_PATH = os.getenv("DATABASE_PATH", "orders.db")
-TURSO_DATABASE_URL = os.getenv("TURSO_DATABASE_URL") or os.getenv("LIBSQL_URL")
+TURSO_DATABASE_URL = os.getenv("TURSO_DATABASE_URL")
+LIBSQL_DATABASE_URL = os.getenv("LIBSQL_URL")
 TURSO_AUTH_TOKEN = os.getenv("TURSO_AUTH_TOKEN") or os.getenv("LIBSQL_AUTH_TOKEN")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
 ADMIN_PASSWORD_HASH = os.getenv("ADMIN_PASSWORD_HASH")
@@ -402,14 +407,24 @@ def get_db_connection():
             return row
 
     if TURSO_DATABASE_URL and TURSO_AUTH_TOKEN:
+        if turso_serverless is None:
+            raise RuntimeError(
+                "Turso is configured but turso-serverless is missing. Add it to requirements."
+            )
+        # Turso Cloud's HTTP driver avoids embedded-replica sync in web requests.
+        conn = turso_serverless.connect(
+            TURSO_DATABASE_URL,
+            auth_token=TURSO_AUTH_TOKEN,
+        )
+        return _NormalizedConnection(conn)
+
+    if LIBSQL_DATABASE_URL and TURSO_AUTH_TOKEN:
         if libsql is None:
             raise RuntimeError(
-                "Turso is configured but libsql package is missing. Add `libsql` to requirements."
+                "libSQL is configured but the libsql package is missing. Add `libsql` to requirements."
             )
-        # Connect directly to Turso. Creating a new embedded replica for each
-        # request can block while it initializes or syncs its local database.
         conn = libsql.connect(
-            database=TURSO_DATABASE_URL,
+            database=LIBSQL_DATABASE_URL,
             auth_token=TURSO_AUTH_TOKEN,
         )
         return _NormalizedConnection(conn)
