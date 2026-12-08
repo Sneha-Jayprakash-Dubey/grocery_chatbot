@@ -2741,8 +2741,27 @@ def auth_register():
     created_at = datetime.datetime.now().isoformat(timespec="seconds")
     password_hash = generate_password_hash(password)
 
+    # try:
+    #     with get_db_connection() as conn:
+    #         cur = conn.execute(
+    #             """
+    #             INSERT INTO users (username, password_hash, created_at)
+    #             VALUES (?, ?, ?)
+    #             """,
+    #             (username, password_hash, created_at),
+    #         )
+    #         conn.commit()
+    #         user_id = cur.lastrowid
+    # except Exception as exc:
+    #     if is_unique_constraint_error(exc):
+    #         return jsonify({"error": "Username already exists."}), 409
+    #     return jsonify({"error": f"Could not register user: {str(exc)}"}), 500
     try:
+        app.logger.info("REGISTER: before database connection")
+
         with get_db_connection() as conn:
+            app.logger.info("REGISTER: database connected")
+
             cur = conn.execute(
                 """
                 INSERT INTO users (username, password_hash, created_at)
@@ -2750,11 +2769,20 @@ def auth_register():
                 """,
                 (username, password_hash, created_at),
             )
+
+            app.logger.info("REGISTER: insert completed")
+
             conn.commit()
+            app.logger.info("REGISTER: commit completed")
+
             user_id = cur.lastrowid
+
     except Exception as exc:
+        app.logger.exception("REGISTER: database operation failed")
+
         if is_unique_constraint_error(exc):
             return jsonify({"error": "Username already exists."}), 409
+
         return jsonify({"error": f"Could not register user: {str(exc)}"}), 500
 
     session["user_id"] = user_id
