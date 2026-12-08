@@ -2760,7 +2760,10 @@ def auth_register():
     session["user_id"] = user_id
     session["username"] = username
     session.modified = True
-    log_event("user_registered", {"username": username})
+    try:
+        log_event("user_registered", {"username": username})
+    except Exception:
+        app.logger.exception("Failed to log user_registered event")
     return jsonify({"status": "registered", "user": {"id": user_id, "username": username}})
 
 
@@ -2788,7 +2791,10 @@ def auth_login():
     session["user_id"] = user_id
     session["username"] = username_value
     session.modified = True
-    log_event("user_logged_in", {"username": username_value})
+    try:
+        log_event("user_logged_in", {"username": username_value})
+    except Exception:
+        app.logger.exception("Failed to log user_logged_in event")
     return jsonify({"status": "logged_in", "user": {"id": user_id, "username": username_value}})
 
 
